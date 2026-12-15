@@ -18,14 +18,132 @@
         "pyodide-prerelease",
         "pypy",
         "pypy-eol"
-      ]
+      ],
+      "description": "A Python version or flavor to enable."
     },
-    "description": "A Python version or flavor to enable."
+    "build-frontend-no-pyodide": {
+      "default": "default",
+      "description": "Set the tool to use to build, either \"build\" (default), \"build[uv]\", \"uv\", or \"pip\"",
+      "oneOf": [
+        {
+          "enum": [
+            "pip",
+            "build",
+            "build[uv]",
+            "uv",
+            "default"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^pip; ?args:"
+        },
+        {
+          "type": "string",
+          "pattern": "^build; ?args:"
+        },
+        {
+          "type": "string",
+          "pattern": "^build\\[uv\\]; ?args:"
+        },
+        {
+          "type": "string",
+          "pattern": "^uv; ?args:"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "enum": [
+                "pip",
+                "build",
+                "build[uv]",
+                "uv"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ],
+      "title": "CIBW_BUILD_FRONTEND"
+    }
   },
   "additionalProperties": false,
   "description": "cibuildwheel's settings. Generated with ./bin/generate_schema.py --schemastore from cibuildwheel.",
   "type": "object",
   "properties": {
+    "inherit": {
+      "description": "How options at this configuration level inherit previous values.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "audit-command": {
+              "$ref": "#/$defs/inherit"
+            },
+            "audit-requires": {
+              "$ref": "#/$defs/inherit"
+            },
+            "before-all": {
+              "$ref": "#/$defs/inherit"
+            },
+            "before-build": {
+              "$ref": "#/$defs/inherit"
+            },
+            "before-test": {
+              "$ref": "#/$defs/inherit"
+            },
+            "config-settings": {
+              "$ref": "#/$defs/inherit"
+            },
+            "environment": {
+              "$ref": "#/$defs/inherit"
+            },
+            "environment-pass": {
+              "$ref": "#/$defs/inherit"
+            },
+            "xbuild-tools": {
+              "$ref": "#/$defs/inherit"
+            },
+            "repair-wheel-command": {
+              "$ref": "#/$defs/inherit"
+            },
+            "test-command": {
+              "$ref": "#/$defs/inherit"
+            },
+            "test-extras": {
+              "$ref": "#/$defs/inherit"
+            },
+            "test-sources": {
+              "$ref": "#/$defs/inherit"
+            },
+            "test-groups": {
+              "$ref": "#/$defs/inherit"
+            },
+            "test-requires": {
+              "$ref": "#/$defs/inherit"
+            },
+            "test-environment": {
+              "$ref": "#/$defs/inherit"
+            }
+          }
+        }
+      ],
+      "title": "CIBW_INHERIT"
+    },
     "audit-command": {
       "description": "Execute a shell command to audit each wheel after it is repaired. Use {wheel} for each wheel path, or {abi3_wheel} to only audit abi3 wheels.",
       "oneOf": [
@@ -136,7 +254,7 @@
     },
     "build-frontend": {
       "default": "default",
-      "description": "Set the tool to use to build, either \"build\" (default), \"build[uv]\", \"uv\", or \"pip\"",
+      "description": "Set the tool to use to build, either \"build\" (default), \"build[uv]\", \"uv\", or \"pip\" (\"pyodide-build\" for pyodide)",
       "oneOf": [
         {
           "enum": [
@@ -144,6 +262,7 @@
             "build",
             "build[uv]",
             "uv",
+            "pyodide-build",
             "default"
           ]
         },
@@ -164,6 +283,10 @@
           "pattern": "^uv; ?args:"
         },
         {
+          "type": "string",
+          "pattern": "^pyodide-build; ?args:"
+        },
+        {
           "type": "object",
           "additionalProperties": false,
           "required": [
@@ -175,7 +298,8 @@
                 "pip",
                 "build",
                 "build[uv]",
-                "uv"
+                "uv",
+                "pyodide-build"
               ]
             },
             "args": {
@@ -689,64 +813,66 @@
             ]
           },
           "inherit": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "audit-command": {
-                "$ref": "#/$defs/inherit"
+            "description": "How options at this configuration level inherit previous values.",
+            "oneOf": [
+              {
+                "type": "string"
               },
-              "audit-requires": {
-                "$ref": "#/$defs/inherit"
-              },
-              "before-all": {
-                "$ref": "#/$defs/inherit"
-              },
-              "before-build": {
-                "$ref": "#/$defs/inherit"
-              },
-              "xbuild-tools": {
-                "$ref": "#/$defs/inherit"
-              },
-              "xbuild-files": {
-                "$ref": "#/$defs/inherit"
-              },
-              "before-test": {
-                "$ref": "#/$defs/inherit"
-              },
-              "config-settings": {
-                "$ref": "#/$defs/inherit"
-              },
-              "container-engine": {
-                "$ref": "#/$defs/inherit"
-              },
-              "environment": {
-                "$ref": "#/$defs/inherit"
-              },
-              "environment-pass": {
-                "$ref": "#/$defs/inherit"
-              },
-              "repair-wheel-command": {
-                "$ref": "#/$defs/inherit"
-              },
-              "test-command": {
-                "$ref": "#/$defs/inherit"
-              },
-              "test-extras": {
-                "$ref": "#/$defs/inherit"
-              },
-              "test-sources": {
-                "$ref": "#/$defs/inherit"
-              },
-              "test-requires": {
-                "$ref": "#/$defs/inherit"
-              },
-              "test-environment": {
-                "$ref": "#/$defs/inherit"
-              },
-              "test-runtime": {
-                "$ref": "#/$defs/inherit"
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "audit-command": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "audit-requires": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "before-all": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "before-build": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "before-test": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "config-settings": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "environment": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "environment-pass": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "xbuild-tools": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "repair-wheel-command": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "test-command": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "test-extras": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "test-sources": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "test-groups": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "test-requires": {
+                    "$ref": "#/$defs/inherit"
+                  },
+                  "test-environment": {
+                    "$ref": "#/$defs/inherit"
+                  }
+                }
               }
-            }
+            ]
           },
           "audit-command": {
             "$ref": "#/properties/audit-command"
@@ -875,6 +1001,68 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "inherit": {
+          "description": "How options at this configuration level inherit previous values.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "audit-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "audit-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-all": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-build": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-test": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "config-settings": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "environment": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "environment-pass": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "xbuild-tools": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "repair-wheel-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-extras": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-sources": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-groups": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-environment": {
+                  "$ref": "#/$defs/inherit"
+                }
+              }
+            }
+          ]
+        },
         "audit-command": {
           "$ref": "#/properties/audit-command"
         },
@@ -894,7 +1082,7 @@
           "$ref": "#/properties/before-test"
         },
         "build-frontend": {
-          "$ref": "#/properties/build-frontend"
+          "$ref": "#/$defs/build-frontend-no-pyodide"
         },
         "build-verbosity": {
           "$ref": "#/properties/build-verbosity"
@@ -1014,6 +1202,65 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "inherit": {
+          "description": "How options at this configuration level inherit previous values.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "audit-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "audit-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-all": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-build": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-test": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "config-settings": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "environment": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "xbuild-tools": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "repair-wheel-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-extras": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-sources": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-groups": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-environment": {
+                  "$ref": "#/$defs/inherit"
+                }
+              }
+            }
+          ]
+        },
         "audit-command": {
           "$ref": "#/properties/audit-command"
         },
@@ -1033,7 +1280,7 @@
           "$ref": "#/properties/before-test"
         },
         "build-frontend": {
-          "$ref": "#/properties/build-frontend"
+          "$ref": "#/$defs/build-frontend-no-pyodide"
         },
         "build-verbosity": {
           "$ref": "#/properties/build-verbosity"
@@ -1099,6 +1346,65 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "inherit": {
+          "description": "How options at this configuration level inherit previous values.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "audit-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "audit-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-all": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-build": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-test": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "config-settings": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "environment": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "xbuild-tools": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "repair-wheel-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-extras": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-sources": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-groups": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-environment": {
+                  "$ref": "#/$defs/inherit"
+                }
+              }
+            }
+          ]
+        },
         "audit-command": {
           "$ref": "#/properties/audit-command"
         },
@@ -1118,7 +1424,7 @@
           "$ref": "#/properties/before-test"
         },
         "build-frontend": {
-          "$ref": "#/properties/build-frontend"
+          "$ref": "#/$defs/build-frontend-no-pyodide"
         },
         "build-verbosity": {
           "$ref": "#/properties/build-verbosity"
@@ -1184,6 +1490,65 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "inherit": {
+          "description": "How options at this configuration level inherit previous values.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "audit-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "audit-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-all": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-build": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-test": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "config-settings": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "environment": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "xbuild-tools": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "repair-wheel-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-extras": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-sources": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-groups": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-environment": {
+                  "$ref": "#/$defs/inherit"
+                }
+              }
+            }
+          ]
+        },
         "audit-command": {
           "$ref": "#/properties/audit-command"
         },
@@ -1208,7 +1573,8 @@
           "oneOf": [
             {
               "enum": [
-                "pyodide-build"
+                "pyodide-build",
+                "default"
               ]
             },
             {
@@ -1289,6 +1655,65 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "inherit": {
+          "description": "How options at this configuration level inherit previous values.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "audit-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "audit-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-all": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-build": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-test": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "config-settings": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "environment": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "xbuild-tools": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "repair-wheel-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-extras": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-sources": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-groups": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-environment": {
+                  "$ref": "#/$defs/inherit"
+                }
+              }
+            }
+          ]
+        },
         "audit-command": {
           "$ref": "#/properties/audit-command"
         },
@@ -1308,7 +1733,7 @@
           "$ref": "#/properties/before-test"
         },
         "build-frontend": {
-          "$ref": "#/properties/build-frontend"
+          "$ref": "#/$defs/build-frontend-no-pyodide"
         },
         "build-verbosity": {
           "$ref": "#/properties/build-verbosity"
@@ -1374,6 +1799,65 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "inherit": {
+          "description": "How options at this configuration level inherit previous values.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "audit-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "audit-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-all": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-build": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "before-test": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "config-settings": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "environment": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "xbuild-tools": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "repair-wheel-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-command": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-extras": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-sources": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-groups": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-requires": {
+                  "$ref": "#/$defs/inherit"
+                },
+                "test-environment": {
+                  "$ref": "#/$defs/inherit"
+                }
+              }
+            }
+          ]
+        },
         "audit-command": {
           "$ref": "#/properties/audit-command"
         },
@@ -1393,7 +1877,7 @@
           "$ref": "#/properties/before-test"
         },
         "build-frontend": {
-          "$ref": "#/properties/build-frontend"
+          "$ref": "#/$defs/build-frontend-no-pyodide"
         },
         "build-verbosity": {
           "$ref": "#/properties/build-verbosity"
