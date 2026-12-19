@@ -18,7 +18,7 @@ jobs:
       contents: write # push the branch for the bump PR
       pull-requests: write # open and auto-merge the bump PR
     steps:
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: generate-token
         with:
           client-id: ${{ secrets.APP_ID }}
@@ -35,7 +35,7 @@ jobs:
           python-version: "3.12"
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       - name: Run bump script
         run: |
@@ -55,7 +55,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "w", encoding="utf-8") as f:
               print(f"version={pyproject['project']['version']}", file=f)
 
-      - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         id: create-pr
         with:
           title: |
