@@ -6,6 +6,7 @@
   "scheduled": "https://json.schemastore.org/partial-scheduled.json",
   "workers": "https://json.schemastore.org/partial-workers.json",
   "inwards": "https://json.schemastore.org/partial-inwards.json",
+  "isort": "https://json.schemastore.org/partial-isort.json",
   "mypy": "https://json.schemastore.org/partial-mypy.json",
   "ruff": "https://json.schemastore.org/ruff.json",
   "ty": "https://json.schemastore.org/ty.json",
