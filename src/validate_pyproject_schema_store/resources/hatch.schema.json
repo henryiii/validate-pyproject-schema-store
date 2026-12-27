@@ -833,10 +833,20 @@
               "key": "https://hatch.pypa.io/latest/config/build/#rewriting-paths"
             }
           },
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
         },
         "bypass-selection": {
           "title": "Bypass Selection",
@@ -1389,11 +1399,42 @@
           "properties": {
             "path": false,
             "source": {
+              "enum": [
+                "env",
+                "vcs"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "required": [
+        "version"
+      ],
+      "properties": {
+        "version": {
+          "x-taplo": {
+            "links": {
+              "key": "https://hatch.pypa.io/latest/version/"
+            }
+          },
+          "type": "object",
+          "required": [
+            "source"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "source": {
               "type": "string",
               "not": {
                 "enum": [
                   "code",
-                  "regex"
+                  "env",
+                  "regex",
+                  "vcs"
                 ]
               }
             }
