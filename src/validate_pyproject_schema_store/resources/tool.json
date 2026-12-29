@@ -23,6 +23,7 @@
   "poetry": "https://json.schemastore.org/partial-poetry.json",
   "poetry-dynamic-versioning": "https://json.schemastore.org/partial-poetry-dynamic-versioning.json",
   "pdm": "https://json.schemastore.org/partial-pdm.json",
+  "pylint": "https://json.schemastore.org/partial-pylint.json",
   "pyright": "https://json.schemastore.org/partial-pyright.json",
   "pytest": "https://json.schemastore.org/partial-pytest.json",
   "repo-review": "https://json.schemastore.org/partial-repo-review.json",
