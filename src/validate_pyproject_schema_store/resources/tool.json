@@ -11,6 +11,7 @@
   "ruff": "https://json.schemastore.org/ruff.json",
   "ty": "https://json.schemastore.org/ty.json",
   "complexipy": "https://www.schemastore.org/complexipy.json",
+  "flake8": "https://json.schemastore.org/partial-flake8.json",
   "flit": "https://json.schemastore.org/partial-flit.json",
   "hatch": "https://json.schemastore.org/hatch.json",
   "maturin": "https://json.schemastore.org/maturin.json",
